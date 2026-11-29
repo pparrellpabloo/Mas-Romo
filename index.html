@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bawang Goreng Mas Romo Original Premium. Pelengkap praktis dengan rasa gurih dan tekstur renyah untuk berbagai sajian.">
+  <meta name="theme-color" content="#f7f2e7">
+  <link rel="icon" type="image/png" href="assets/mas-romo-logo.png">
+  <title>Mas Romo — Renyahnya Bawang, Lezatnya Sajian</title>
+  <style>
+    :root {
+      --cream: #f7f2e7;
+      --paper: #fffdf7;
+      --paper-deep: #f0e6d3;
+      --ink: #2c2118;
+      --muted: #796b5b;
+      --olive: #46533a;
+      --olive-deep: #303c2a;
+      --gold: #d99b3d;
+      --gold-light: #f1d59a;
+      --tomato: #a7442e;
+      --line: #e5dac7;
+      --shadow: 0 22px 60px rgba(68, 48, 25, .12);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 94px; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); }
+    body.cart-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .announcement { padding: 9px 16px; background: var(--olive-deep); color: #f8eed9; text-align: center; font-size: 10px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
+    .announcement span { color: var(--gold-light); }
+    .site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(229,218,199,.85); background: rgba(247,242,231,.92); backdrop-filter: blur(16px); }
+    .nav { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: max-content; }
+    .brand-logo { flex: 0 0 62px; width: 62px; height: 62px; object-fit: contain; border-radius: 10px; background: #fff; }
+    .brand-name { display: block; font-family: var(--serif); font-size: 25px; line-height: .95; letter-spacing: -.05em; font-weight: 700; }
+    .brand-sub { display: block; margin-top: 5px; color: var(--muted); font-size: 8px; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 34px; color: var(--muted); font-size: 12px; font-weight: 650; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--tomato); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .cart-trigger, .menu-trigger { border: 0; display: inline-flex; align-items: center; gap: 9px; background: var(--olive); color: #fffaf0; border-radius: 999px; padding: 12px 17px; font-size: 11px; font-weight: 750; transition: background .2s, transform .2s; }
+    .cart-trigger:hover, .button-primary:hover { background: var(--olive-deep); transform: translateY(-1px); }
+    .cart-count { display: grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 50%; background: var(--gold-light); color: var(--ink); font-size: 10px; }
+    .menu-trigger { display: none; width: 42px; height: 42px; padding: 0; justify-content: center; background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 590px; padding: 48px 0 54px; }
+    .hero-copy { position: relative; z-index: 1; max-width: 570px; padding: 28px 24px 28px 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--tomato); font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; display: inline-block; width: 24px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 620px; margin: 20px 0 20px; font-family: var(--serif); font-size: clamp(48px, 6.4vw, 82px); font-weight: 500; letter-spacing: -.065em; line-height: .98; }
+    h1 em { color: var(--tomato); font-weight: 500; }
+    .hero-lead { max-width: 455px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .hero-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 28px; }
+    .button-primary, .button-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 49px; padding: 0 21px; border-radius: 999px; font-size: 11px; font-weight: 800; transition: .2s; }
+    .button-primary { border: 0; background: var(--olive); color: white; }
+    .button-secondary { border: 1px solid #cfc2ae; background: transparent; color: var(--ink); }
+    .button-secondary:hover { background: var(--paper); border-color: var(--olive); }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 42px; color: var(--muted); font-size: 11px; }
+    .note-dot { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #e8dec9; color: var(--olive); font-size: 15px; }
+    .hero-visual { position: relative; min-width: 0; }
+    .hero-image-wrap { position: relative; max-width: 590px; margin-left: auto; border-radius: 48% 48% 42% 42% / 43% 43% 38% 38%; overflow: hidden; background: var(--gold-light); box-shadow: var(--shadow); transform: rotate(2deg); }
+    .hero-image-wrap img { width: 100%; aspect-ratio: 1 / .92; object-fit: cover; }
+    .hero-stamp { position: absolute; right: 0; bottom: 8%; display: grid; place-items: center; width: 114px; height: 114px; padding: 12px; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; background: var(--tomato); color: #fff8e9; text-align: center; transform: rotate(9deg); box-shadow: 0 14px 35px rgba(87,41,25,.2); }
+    .hero-stamp strong { font-family: var(--serif); font-size: 24px; line-height: .95; }
+    .hero-stamp small { margin-top: 5px; font-size: 8px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .hero-doodle { position: absolute; top: -22px; left: 2%; color: var(--gold); font-family: var(--serif); font-size: 50px; transform: rotate(-15deg); }
+    .hero-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 0 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
+    .hero-bottom span { display: inline-flex; align-items: center; gap: 9px; }
+    .hero-bottom i { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+    .benefit-band { padding: 33px 0; background: var(--olive); color: #fff9ed; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .benefit { display: flex; align-items: flex-start; gap: 13px; padding: 5px 12px; border-right: 1px solid rgba(255,255,255,.18); }
+    .benefit:last-child { border: 0; }
+    .benefit-icon { flex: 0 0 35px; display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%; background: rgba(255,255,255,.12); color: var(--gold-light); font-size: 16px; }
+    .benefit strong { display: block; margin: 1px 0 5px; font-family: var(--serif); font-size: 17px; font-weight: 500; }
+    .benefit small { display: block; color: #d6d5c2; font-size: 10px; line-height: 1.5; }
+    .section { padding: 100px 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 36px; }
+    .section-heading h2 { max-width: 620px; margin: 13px 0 0; font-family: var(--serif); font-size: clamp(38px, 5vw, 58px); font-weight: 500; letter-spacing: -.055em; line-height: 1.02; }
+    .section-heading p { max-width: 330px; margin: 0 0 4px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .product-layout { display: grid; grid-template-columns: 1.08fr .92fr; gap: 54px; align-items: center; }
+    .product-image { position: relative; overflow: hidden; border-radius: 5px; background: var(--paper-deep); }
+    .product-image img { width: 100%; aspect-ratio: 1.18 / 1; object-fit: cover; transition: transform .6s; }
+    .product-image:hover img { transform: scale(1.035); }
+    .image-caption { position: absolute; left: 18px; bottom: 18px; padding: 9px 12px; border-radius: 2px; background: rgba(255,253,247,.92); color: var(--muted); font-size: 9px; }
+    .product-copy { padding: 10px 0; }
+    .product-kicker { color: var(--tomato); font-size: 9px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+    .product-copy h3 { margin: 12px 0 10px; font-family: var(--serif); font-size: clamp(35px, 4vw, 49px); font-weight: 500; letter-spacing: -.05em; line-height: 1.02; }
+    .product-description { color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .product-meta { display: flex; align-items: center; gap: 18px; margin: 22px 0; padding: 17px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .product-meta div { padding-right: 18px; border-right: 1px solid var(--line); }
+    .product-meta div:last-child { border: 0; }
+    .product-meta small { display: block; margin-bottom: 5px; color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: .12em; }
+    .product-meta strong { font-size: 13px; }
+    .price-line { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+    .price { font-family: var(--serif); font-size: 32px; letter-spacing: -.04em; }
+    .price small { display: block; margin-top: 3px; color: var(--muted); font-family: var(--sans); font-size: 9px; letter-spacing: .02em; }
+    .add-cart { display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px; border: 0; border-radius: 999px; background: var(--tomato); color: white; font-size: 11px; font-weight: 800; transition: .2s; }
+    .add-cart:hover { background: #873722; transform: translateY(-1px); }
+    .about-section { padding: 94px 0; background: var(--paper-deep); }
+    .about-grid { display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: 74px; }
+    .about-art { position: relative; min-height: 390px; display: grid; place-items: center; overflow: hidden; border-radius: 48% 48% 4px 4px; background: #e5c98f; }
+    .about-art::before, .about-art::after { content: ""; position: absolute; border: 1px solid rgba(92,60,30,.23); border-radius: 50%; }
+    .about-art::before { width: 290px; height: 290px; }
+    .about-art::after { width: 350px; height: 350px; }
+    .about-art img { position: relative; z-index: 1; width: 90%; mix-blend-mode: multiply; border-radius: 50%; }
+    .about-copy h2 { margin: 14px 0 20px; font-family: var(--serif); font-size: clamp(38px, 4.7vw, 56px); font-weight: 500; letter-spacing: -.055em; line-height: 1.02; }
+    .about-copy p { color: var(--muted); font-size: 13px; line-height: 1.95; }
+    .about-quote { margin: 27px 0 0; padding: 18px 0 0 20px; border-left: 3px solid var(--gold); color: var(--olive-deep); font-family: var(--serif); font-size: 20px; line-height: 1.4; }
+    .uses-section { padding: 100px 0; }
+    .uses-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .use-card { min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; border: 1px solid var(--line); border-radius: 4px; background: rgba(255,253,247,.58); transition: .25s; }
+    .use-card:hover { transform: translateY(-5px); border-color: #d5b778; background: var(--paper); box-shadow: 0 16px 34px rgba(68,48,25,.07); }
+    .use-symbol { font-size: 32px; }
+    .use-card h3 { margin: 20px 0 6px; font-family: var(--serif); font-size: 22px; font-weight: 500; }
+    .use-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .closing-cta { padding: 0 0 100px; }
+    .cta-panel { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 48px 54px; border-radius: 5px; background: var(--tomato); color: #fff7e8; }
+    .cta-panel::after { content: "✳"; position: absolute; top: -52px; right: 250px; color: rgba(255,255,255,.12); font-size: 230px; }
+    .cta-copy { position: relative; z-index: 1; max-width: 580px; }
+    .cta-copy small { color: #f4cf9b; font-size: 9px; font-weight: 850; letter-spacing: .17em; text-transform: uppercase; }
+    .cta-copy h2 { margin: 10px 0 9px; font-family: var(--serif); font-size: clamp(34px, 4.3vw, 49px); font-weight: 500; letter-spacing: -.05em; line-height: 1; }
+    .cta-copy p { margin: 0; color: #f2d9c9; font-size: 11px; line-height: 1.7; }
+    .cta-panel .button-primary { position: relative; z-index: 1; flex: 0 0 auto; background: #fff8e9; color: var(--tomato); }
+    .cta-panel .button-primary:hover { background: var(--gold-light); }
+    footer { padding: 35px 0 28px; background: var(--olive-deep); color: #fff8e9; }
+    .footer-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 28px; padding-bottom: 29px; }
+    footer .brand-sub { color: #c9c8af; }
+    .footer-note { max-width: 300px; color: #c9c8af; font-size: 10px; line-height: 1.8; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 22px; color: #e3dfcc; font-size: 10px; }
+    .copyright { padding-top: 18px; border-top: 1px solid rgba(255,255,255,.14); color: #b7bca8; font-size: 9px; }
+    /* Cart drawer */
+    .cart-overlay { position: fixed; z-index: 50; inset: 0; visibility: hidden; opacity: 0; background: rgba(31,27,20,.45); transition: .25s; }
+    .cart-overlay.open { visibility: visible; opacity: 1; }
+    .cart-panel { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; width: min(430px, 100%); height: 100%; padding: 24px; background: var(--paper); box-shadow: var(--shadow); transform: translateX(100%); transition: transform .3s ease; }
+    .cart-overlay.open .cart-panel { transform: translateX(0); }
+    .cart-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .cart-head h2 { margin: 0; font-family: var(--serif); font-size: 29px; font-weight: 500; }
+    .close-cart { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); font-size: 21px; }
+    .cart-items { flex: 1; overflow: auto; padding: 12px 0; }
+    .cart-empty { padding: 60px 10px; color: var(--muted); text-align: center; font-family: var(--serif); font-size: 19px; line-height: 1.5; }
+    .cart-row { display: grid; grid-template-columns: 76px 1fr auto; gap: 13px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .cart-row img { width: 76px; height: 78px; border-radius: 3px; object-fit: cover; }
+    .cart-row strong { display: block; margin-bottom: 5px; font-size: 11px; }
+    .cart-row small { color: var(--muted); font-size: 10px; }
+    .quantity { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+    .quantity button { width: 25px; height: 25px; border: 1px solid var(--line); border-radius: 50%; background: transparent; }
+    .quantity span { min-width: 12px; text-align: center; font-size: 11px; }
+    .cart-row .line-total { font-size: 11px; white-space: nowrap; }
+    .cart-foot { padding-top: 17px; border-top: 1px solid var(--line); }
+    .total-line { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 12px; font-weight: 800; }
+    .checkout { width: 100%; min-height: 48px; border: 0; border-radius: 999px; background: var(--olive); color: white; font-size: 11px; font-weight: 800; }
+    .checkout:disabled { opacity: .4; cursor: not-allowed; }
+    .cart-foot p { margin: 11px 0 0; color: var(--muted); font-size: 9px; line-height: 1.6; }
+    .toast { position: fixed; z-index: 60; left: 50%; bottom: 22px; padding: 12px 18px; border-radius: 999px; background: var(--olive-deep); color: #fff8e9; font-size: 11px; opacity: 0; pointer-events: none; transform: translate(-50%, 15px); transition: .25s; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 850px) {
+      .nav-links { gap: 19px; }
+      .hero { min-height: 500px; }
+      .hero-image-wrap { width: 100%; }
+      .benefit-grid { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
+      .benefit:nth-child(2) { border: 0; }
+      .product-layout { gap: 32px; }
+      .about-grid { gap: 36px; }
+      .about-art { min-height: 320px; }
+      .uses-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 32px, 540px); }
+      .announcement { font-size: 8px; }
+      .nav { height: 68px; }
+      .brand-logo { flex-basis: 52px; width: 52px; height: 52px; border-radius: 8px; }
+      .brand-name { font-size: 22px; }
+      .nav-links { position: absolute; top: 68px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 18px 15px; border-bottom: 1px solid var(--line); background: var(--cream); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 4px; border-bottom: 1px solid var(--line); }
+      .menu-trigger { display: inline-flex; }
+      .cart-trigger { padding: 10px 12px; font-size: 10px; }
+      .hero { grid-template-columns: 1fr; gap: 24px; padding: 42px 0 28px; }
+      .hero-copy { padding: 0; }
+      h1 { max-width: 520px; font-size: clamp(47px, 13vw, 68px); }
+      .hero-lead { font-size: 12px; }
+      .hero-note { margin-top: 25px; }
+      .hero-visual { width: 100%; max-width: 510px; margin: auto; }
+      .hero-image-wrap { max-width: none; width: 94%; margin: auto; }
+      .hero-stamp { right: -2px; width: 88px; height: 88px; }
+      .hero-stamp strong { font-size: 19px; }
+      .hero-bottom { flex-wrap: wrap; justify-content: flex-start; gap: 12px 20px; font-size: 8px; }
+      .benefit-grid { gap: 14px 8px; }
+      .benefit { padding: 3px 5px; gap: 9px; }
+      .benefit-icon { flex-basis: 30px; width: 30px; height: 30px; font-size: 13px; }
+      .benefit strong { font-size: 15px; }
+      .benefit small { font-size: 9px; }
+      .section { padding: 72px 0; }
+      .section-heading { display: block; margin-bottom: 25px; }
+      .section-heading h2 { font-size: 42px; }
+      .section-heading p { margin-top: 12px; }
+      .product-layout, .about-grid { grid-template-columns: 1fr; gap: 27px; }
+      .product-image img { aspect-ratio: 1.1 / .9; }
+      .product-copy h3 { font-size: 40px; }
+      .about-section { padding: 70px 0; }
+      .about-art { min-height: 275px; max-width: 420px; margin: auto; }
+      .about-art::before { width: 230px; height: 230px; }
+      .about-art::after { width: 285px; height: 285px; }
+      .about-copy h2 { font-size: 42px; }
+      .uses-grid { gap: 10px; }
+      .use-card { min-height: 158px; padding: 16px; }
+      .use-card h3 { font-size: 19px; }
+      .closing-cta { padding-bottom: 70px; }
+      .cta-panel { align-items: flex-start; flex-direction: column; padding: 32px 25px; }
+      .cta-panel::after { right: 0; font-size: 155px; }
+      .footer-main { flex-direction: column; }
+      .footer-links { gap: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+    /* ================= TAMPILAN 3D ================= */
+    :root { --persp: 1200px; }
+    main > section, .benefit-grid, .hero-bottom { perspective: 1400px; }
+
+    /* Hero: panggung 3D berlapis */
+    .hero-visual { perspective: var(--persp); }
+    .stage { position: relative; transform-style: preserve-3d; }
+    .stage-sway { transform-style: preserve-3d; animation: sway 9s ease-in-out infinite; }
+    .stage-tilt { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; }
+    @keyframes sway { 0%, 100% { transform: rotateY(-5deg) rotateX(2deg); } 50% { transform: rotateY(5deg) rotateX(-2deg); } }
+    .stage .hero-image-wrap { transform: translateZ(0) rotate(2deg); box-shadow: 0 40px 70px rgba(68,48,25,.28), 0 0 0 8px rgba(255,253,247,.6); }
+    .stage .hero-stamp { transform: translateZ(95px) rotate(9deg); box-shadow: 0 30px 40px rgba(87,41,25,.3); }
+    .stage .hero-doodle { transform: translateZ(130px) rotate(-15deg); text-shadow: 0 18px 14px rgba(120,70,15,.3); z-index: 2; }
+    .hero-shadow { position: absolute; inset: 8% 6% -4%; border-radius: 50%; background: var(--olive); opacity: .22; filter: blur(26px); transform: translateZ(-90px); }
+    .orb { position: absolute; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff6d8 0, var(--gold-light) 16%, var(--gold) 55%, #8a5a17 100%); box-shadow: 0 22px 30px rgba(120,70,15,.28), inset -7px -9px 16px rgba(90,50,10,.35); animation: orbfloat 6s ease-in-out infinite; }
+    .orb-1 { width: 54px; height: 54px; top: 4%; right: -3%; transform: translateZ(150px); }
+    .orb-2 { width: 30px; height: 30px; top: 46%; left: -4%; transform: translateZ(110px); animation-delay: -2s; }
+    .orb-3 { width: 38px; height: 38px; bottom: -3%; left: 24%; transform: translateZ(170px); animation-delay: -4s; background: radial-gradient(circle at 32% 28%, #ffd9cc 0, #d9674c 30%, var(--tomato) 62%, #5e2112 100%); box-shadow: 0 22px 30px rgba(87,41,25,.3), inset -6px -8px 14px rgba(60,20,10,.4); }
+    @keyframes orbfloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -18px; } }
+
+    /* Judul bertepi tebal */
+    h1 em { text-shadow: 1px 1px 0 #8a3320, 2px 2px 0 #7e2e1c, 3px 3px 0 #722a19, 4px 5px 0 #662616, 6px 10px 14px rgba(60,25,12,.28); }
+
+    /* Tombol 3D yang bisa "ditekan" */
+    .button-primary { box-shadow: 0 5px 0 #20291c, 0 14px 22px rgba(48,60,42,.25); }
+    .button-primary:hover { box-shadow: 0 6px 0 #20291c, 0 18px 26px rgba(48,60,42,.28); }
+    .button-primary:active, .add-cart:active, .cart-trigger:active { transform: translateY(4px); box-shadow: 0 1px 0 #20291c; }
+    .cart-trigger { box-shadow: 0 4px 0 var(--olive-deep); }
+    .add-cart { box-shadow: 0 5px 0 #6d2d1b, 0 14px 22px rgba(167,68,46,.25); }
+    .add-cart:hover { box-shadow: 0 6px 0 #6d2d1b, 0 18px 26px rgba(167,68,46,.3); }
+    .add-cart:active { box-shadow: 0 1px 0 #6d2d1b; }
+    .cta-panel .button-primary { box-shadow: 0 5px 0 #d2b184, 0 14px 22px rgba(60,20,10,.25); }
+    .cta-panel .button-primary:active { box-shadow: 0 1px 0 #d2b184; }
+
+    /* Ikon keunggulan seperti koin berputar */
+    .benefit-icon { transition: transform .9s cubic-bezier(.3,.7,.2,1), background .3s; box-shadow: inset 0 -3px 5px rgba(0,0,0,.18), 0 6px 10px rgba(0,0,0,.16); }
+    .benefit:hover .benefit-icon { transform: rotateY(360deg); background: rgba(255,255,255,.22); }
+
+    /* Kartu miring mengikuti kursor */
+    .tilt { position: relative; transform-style: preserve-3d; transition: transform .18s ease-out, box-shadow .3s, border-color .25s, background .25s; will-change: transform; }
+    .tilt.is-tilting { transition: transform .06s linear, box-shadow .3s, border-color .25s, background .25s; }
+    .glare { position: absolute; inset: 0; z-index: 3; border-radius: inherit; opacity: 0; pointer-events: none; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.55), rgba(255,255,255,0) 55%); transition: opacity .25s; }
+    .tilt:hover .glare { opacity: 1; }
+    .product-image.tilt { box-shadow: 0 24px 50px rgba(68,48,25,.18); }
+    .product-image.tilt:hover { box-shadow: 0 40px 70px rgba(68,48,25,.28); }
+    .use-card { transform-style: preserve-3d; }
+    .use-card:hover { transform: none; box-shadow: 0 30px 50px rgba(68,48,25,.16); }
+    .use-symbol { display: inline-block; transform: translateZ(55px); transition: transform .3s; text-shadow: 0 14px 10px rgba(68,48,25,.25); }
+    .use-card:hover .use-symbol { transform: translateZ(80px) scale(1.12); }
+    .use-card > div { transform: translateZ(28px); }
+
+    /* Tentang: cincin mengorbit */
+    .about-art { perspective: 700px; transform-style: preserve-3d; }
+    .about-art::before, .about-art::after { border: 2px solid rgba(138,90,23,.4); }
+    .about-art::before { animation: orbitA 14s linear infinite; }
+    .about-art::after { animation: orbitB 20s linear infinite; }
+    @keyframes orbitA { from { transform: rotateX(68deg) rotateZ(0deg); } to { transform: rotateX(68deg) rotateZ(360deg); } }
+    @keyframes orbitB { from { transform: rotateY(68deg) rotateZ(0deg); } to { transform: rotateY(68deg) rotateZ(-360deg); } }
+    .about-art img { animation: bob 6s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { translate: 0 6px; } 50% { translate: 0 -8px; } }
+
+    /* CTA: bintang berputar */
+    .cta-panel::after { animation: starspin 18s linear infinite; }
+    @keyframes starspin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+
+    /* Muncul dari bawah dengan putaran 3D saat digulir */
+    .js .reveal { opacity: 0; translate: 0 50px; rotate: 1 0 0 18deg; transform-origin: 50% 100%; transition: opacity .8s ease, translate .9s cubic-bezier(.2,.7,.2,1), rotate .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+    .js .reveal.in { opacity: 1; translate: 0 0; rotate: 1 0 0 0deg; }
+
+    @media (max-width: 650px) {
+      .stage .hero-stamp { transform: translateZ(40px) rotate(9deg); right: 10px; }
+      .orb-1 { width: 40px; height: 40px; right: 0; }
+      .orb-2 { left: 0; }
+    }
+    @media (max-width: 460px) { .brand-sub { display: none; } .brand-name { font-size: 24px; } .nav { gap: 12px; } }
+    @media (hover: none) { .glare { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .stage-sway, .orb, .about-art::before, .about-art::after, .about-art img, .cta-panel::after { animation: none !important; }
+      .js .reveal { opacity: 1; translate: none; rotate: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Dari dapur untuk sajian istimewa <span>✳</span> Bawang Goreng Mas Romo</div>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="Mas Romo, beranda">
+        <img class="brand-logo" src="assets/mas-romo-logo.png" alt="Logo resmi Mas Romo"><span><span class="brand-name">Mas Romo</span><span class="brand-sub">Bawang Goreng Original Premium</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a><a href="#produk">Produk</a><a href="#tentang">Tentang</a><a href="#sajian">Inspirasi Sajian</a>
+      </div>
+      <div class="nav-actions">
+        <button class="cart-trigger" id="openCart" type="button">Keranjang <span class="cart-count" id="cartCount">0</span></button>
+        <button class="menu-trigger" id="menuToggle" type="button" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="beranda">
+      <div class="hero-copy">
+        <span class="eyebrow">Pelengkap sajian sehari-hari</span>
+        <h1>Renyahnya bawang, <em>lezatnya</em> setiap sajian.</h1>
+        <p class="hero-lead">Hadirkan sentuhan gurih dan tekstur renyah dengan Bawang Goreng Mas Romo Original Premium. Praktis digunakan untuk melengkapi hidangan favorit di rumah.</p>
+        <div class="hero-buttons">
+          <a class="button-primary" href="#produk">Kenali Produk <span aria-hidden="true">↗</span></a>
+          <a class="button-secondary" href="#tentang">Cerita Mas Romo</a>
+        </div>
+        <div class="hero-note"><span class="note-dot">✳</span><span>Siap santap · Praktis · Serbaguna</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="stage" id="heroStage"><div class="stage-sway"><div class="stage-tilt" id="heroTilt">
+          <span class="hero-shadow" aria-hidden="true"></span>
+          <span class="orb orb-1" aria-hidden="true"></span>
+          <span class="orb orb-2" aria-hidden="true"></span>
+          <span class="orb orb-3" aria-hidden="true"></span>
+          <span class="hero-doodle" aria-hidden="true">✳</span>
+          <div class="hero-image-wrap"><img src="assets/mas-romo-bawang.svg" alt="Ilustrasi semangkuk bawang goreng keemasan Mas Romo"></div>
+          <div class="hero-stamp"><strong>Original<br>Premium</strong><small>Mas Romo</small></div>
+        </div></div></div>
+      </div>
+    </section>
+    <div class="hero-bottom wrap"><span><i></i> Rasa gurih</span><span><i></i> Tekstur renyah</span><span><i></i> Pelengkap berbagai hidangan</span></div>
+
+    <section class="benefit-band" aria-label="Keunggulan produk">
+      <div class="benefit-grid wrap">
+        <div class="benefit reveal"><span class="benefit-icon">✳</span><span><strong>Gurih</strong><small>Menambah cita rasa pada hidangan</small></span></div>
+        <div class="benefit reveal"><span class="benefit-icon">✧</span><span><strong>Renyah</strong><small>Tekstur yang menyenangkan sebagai taburan</small></span></div>
+        <div class="benefit reveal"><span class="benefit-icon">⌁</span><span><strong>Praktis</strong><small>Siap digunakan tanpa mengolah bawang sendiri</small></span></div>
+        <div class="benefit reveal"><span class="benefit-icon">♡</span><span><strong>Serbaguna</strong><small>Cocok untuk beragam menu favorit</small></span></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="produk">
+      <div class="section-heading reveal">
+        <div><span class="eyebrow">Produk pilihan</span><h2>Satu taburan,<br>banyak cerita rasa.</h2></div>
+        <p>Kenali produk unggulan Mas Romo dan jadikan bawang goreng sebagai pelengkap sederhana yang membuat sajian terasa lebih istimewa.</p>
+      </div>
+      <div class="product-layout">
+        <div class="product-image tilt reveal"><img src="assets/mas-romo-produk.jpg" alt="Foto kemasan asli Bawang Goreng Mas Romo Crispy Fried Shallots 350 gram" loading="lazy"><span class="image-caption">Kemasan asli Mas Romo · 350 gram</span></div>
+        <div class="product-copy reveal">
+          <span class="product-kicker">Mas Romo · Original Premium</span>
+          <h3>Bawang Goreng<br>Mas Romo</h3>
+          <p class="product-description">Bawang merah goreng siap konsumsi untuk menambah rasa gurih, aroma, dan tekstur pada berbagai hidangan. Pilihan praktis untuk kebutuhan rumah tangga maupun pelaku usaha kuliner.</p>
+          <div class="product-meta">
+            <div><small>Jenis produk</small><strong>Bawang merah goreng</strong></div>
+            <div><small>Berat bersih</small><strong>350 gram</strong></div>
+          </div>
+          <div class="price-line">
+            <div class="price">Rp35.000<small>Harga per kemasan · informasi sebelumnya</small></div>
+            <button class="add-cart" id="addProduct" type="button">+ Tambah ke Keranjang</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="tentang">
+      <div class="about-grid wrap">
+        <div class="about-art tilt reveal"><img src="assets/mas-romo-bawang.svg" alt="Ilustrasi bawang goreng sebagai pelengkap sajian" loading="lazy"></div>
+        <div class="about-copy reveal">
+          <span class="eyebrow">Tentang Mas Romo</span>
+          <h2>Pelengkap sederhana untuk momen makan yang lebih nikmat.</h2>
+          <p>Bawang Goreng Mas Romo Original Premium merupakan produk bawang merah goreng siap konsumsi yang dirancang sebagai pelengkap berbagai hidangan. Dengan rasa gurih dan tekstur renyah, Mas Romo membantu menghadirkan sentuhan praktis tanpa perlu mengupas, mengiris, dan menggoreng bawang sendiri.</p>
+          <p>Produk ini dapat dinikmati di rumah maupun dimanfaatkan oleh pelaku usaha kuliner. Mas Romo ingin menjadi pilihan pelengkap yang mudah digunakan untuk menu sehari-hari.</p>
+          <div class="about-quote">“Mas Romo, Renyahnya Bawang, Lezatnya Setiap Sajian.”</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="uses-section wrap" id="sajian">
+      <div class="section-heading reveal">
+        <div><span class="eyebrow">Inspirasi sajian</span><h2>Taburkan di menu<br>favoritmu.</h2></div>
+        <p>Satu produk untuk banyak kreasi. Tambahkan bawang goreng Mas Romo sebagai sentuhan akhir pada hidangan favorit.</p>
+      </div>
+      <div class="uses-grid">
+        <article class="use-card tilt reveal"><span class="use-symbol" aria-hidden="true">🍚</span><div><h3>Nasi Goreng</h3><p>Lengkapi sajian hangat dengan taburan bawang goreng.</p></div></article>
+        <article class="use-card tilt reveal"><span class="use-symbol" aria-hidden="true">🍜</span><div><h3>Mi Favorit</h3><p>Tambahkan tekstur renyah pada mi kuah maupun mi goreng.</p></div></article>
+        <article class="use-card tilt reveal"><span class="use-symbol" aria-hidden="true">🥣</span><div><h3>Bubur Ayam</h3><p>Jadikan pelengkap untuk semangkuk bubur yang nikmat.</p></div></article>
+        <article class="use-card tilt reveal"><span class="use-symbol" aria-hidden="true">🍲</span><div><h3>Soto & Sup</h3><p>Berikan sentuhan gurih pada hidangan berkuah.</p></div></article>
+      </div>
+    </section>
+
+    <section class="closing-cta wrap">
+      <div class="cta-panel reveal">
+        <div class="cta-copy"><small>Sudah siap melengkapi sajianmu?</small><h2>Yuk, kenali dan pesan Mas Romo.</h2><p>Hubungi kami untuk menanyakan ketersediaan produk dan informasi pemesanan.</p></div>
+        <a class="button-primary" href="#produk">Lihat Produk <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-main">
+        <a class="brand" href="#beranda"><img class="brand-logo" src="assets/mas-romo-logo.png" alt="Logo resmi Mas Romo"><span><span class="brand-name">Mas Romo</span><span class="brand-sub">Bawang Goreng Original Premium</span></span></a>
+        <p class="footer-note">Bawang goreng siap konsumsi sebagai pelengkap berbagai hidangan. Berbasis di Bandung, Jawa Barat.</p>
+        <div class="footer-links"><a href="#produk">Produk</a><a href="#tentang">Tentang</a><a href="#sajian">Inspirasi Sajian</a><a href="#beranda">Kembali ke atas ↑</a></div>
+      </div>
+      <div class="copyright">© <span id="year"></span> Mas Romo. Seluruh informasi produk perlu disesuaikan dengan detail resmi dari produsen.</div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="cart-head"><h2 id="cartTitle">Keranjang belanja</h2><button class="close-cart" id="closeCart" type="button" aria-label="Tutup keranjang">×</button></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-foot"><div class="total-line"><span>Total sementara</span><span id="cartTotal">Rp0</span></div><button class="checkout" id="checkoutButton" type="button" disabled>Pesan melalui WhatsApp</button><p>Biaya pengiriman, ketersediaan, dan metode pembayaran akan dikonfirmasi sebelum pesanan diproses.</p></div>
+    </aside>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // PENGATURAN TOKO: isi nomor WhatsApp aktif sebelum menerima pesanan.
+    // Gunakan kode negara 62, tanpa tanda +, tanpa angka 0 di depan.
+    const WHATSAPP_NUMBER = "62895330542067"; // Nomor WhatsApp Mas Romo (format internasional tanpa +)
+    const PRODUCT = {
+      id: 1,
+      name: "Bawang Goreng Mas Romo Original Premium",
+      price: 35000,
+      weight: "350 gram",
+      image: "assets/mas-romo-produk.jpg"
+    };
+
+    const formatRupiah = (value) => new Intl.NumberFormat("id-ID", {
+      style: "currency", currency: "IDR", maximumFractionDigits: 0
+    }).format(value);
+
+    let quantity = 0;
+    try { quantity = Number(localStorage.getItem("mas-romo-cart-quantity") || 0); } catch { quantity = 0; }
+    if (!Number.isFinite(quantity) || quantity < 0) quantity = 0;
+
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartItems = document.getElementById("cartItems");
+    const checkoutButton = document.getElementById("checkoutButton");
+    const toast = document.getElementById("toast");
+
+    function saveCart() {
+      try { localStorage.setItem("mas-romo-cart-quantity", String(quantity)); } catch { /* keranjang tetap berfungsi selama halaman terbuka */ }
+      renderCart();
+    }
+    function renderCart() {
+      document.getElementById("cartCount").textContent = quantity;
+      document.getElementById("cartTotal").textContent = formatRupiah(quantity * PRODUCT.price);
+      if (quantity === 0) {
+        cartItems.innerHTML = '<div class="cart-empty">Keranjangmu masih kosong.<br>Yuk, pilih produk Mas Romo.</div>';
+        checkoutButton.disabled = true;
+      } else {
+        cartItems.innerHTML = `<div class="cart-row">
+          <img src="${PRODUCT.image}" alt="Kemasan Bawang Goreng Mas Romo 350 gram">
+          <div><strong>${PRODUCT.name}</strong><small>${PRODUCT.weight} · ${formatRupiah(PRODUCT.price)}</small>
+            <div class="quantity"><button type="button" id="decreaseQty" aria-label="Kurangi jumlah">−</button><span>${quantity}</span><button type="button" id="increaseQty" aria-label="Tambah jumlah">+</button></div>
+          </div><strong class="line-total">${formatRupiah(quantity * PRODUCT.price)}</strong>
+        </div>`;
+        checkoutButton.disabled = false;
+        document.getElementById("decreaseQty").addEventListener("click", () => { quantity = Math.max(0, quantity - 1); saveCart(); });
+        document.getElementById("increaseQty").addEventListener("click", () => { quantity += 1; saveCart(); });
+      }
+    }
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+    function openCart() {
+      cartOverlay.classList.add("open");
+      cartOverlay.setAttribute("aria-hidden", "false");
+      document.body.classList.add("cart-open");
+    }
+    function closeCart() {
+      cartOverlay.classList.remove("open");
+      cartOverlay.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("cart-open");
+    }
+    function addProduct() {
+      quantity += 1;
+      saveCart();
+      showToast("Mas Romo ditambahkan ke keranjang.");
+    }
+    function checkout() {
+      if (quantity < 1) return;
+      if (!/^62\d{8,13}$/.test(WHATSAPP_NUMBER)) {
+        alert("Nomor WhatsApp toko belum diatur. Buka index.html, lalu isi WHATSAPP_NUMBER di bagian JavaScript dengan nomor WhatsApp bisnis Mas Romo.");
+        return;
+      }
+      const total = quantity * PRODUCT.price;
+      const message = `Halo Mas Romo, saya ingin memesan:\n\n${PRODUCT.name}\nJumlah: ${quantity} kemasan (${PRODUCT.weight} per kemasan)\nHarga satuan: ${formatRupiah(PRODUCT.price)}\nTotal sementara: ${formatRupiah(total)}\n\nNama penerima:\nAlamat pengiriman:\nMohon info ketersediaan dan ongkos kirim. Terima kasih.`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    }
+
+    document.getElementById("addProduct").addEventListener("click", addProduct);
+    document.getElementById("openCart").addEventListener("click", openCart);
+    document.getElementById("closeCart").addEventListener("click", closeCart);
+    document.getElementById("checkoutButton").addEventListener("click", checkout);
+    cartOverlay.addEventListener("click", (event) => { if (event.target === cartOverlay) closeCart(); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeCart(); });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    }));
+
+    renderCart();
+
+    // ===== Efek 3D =====
+    (function () {
+      const root = document.documentElement;
+      root.classList.add("js");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      // Muncul saat digulir (bertahap per kelompok)
+      const items = Array.from(document.querySelectorAll(".reveal"));
+      const groups = new Map();
+      items.forEach((el) => {
+        const key = el.parentElement;
+        const n = groups.get(key) || 0;
+        el.style.setProperty("--d", (n * 0.09).toFixed(2) + "s");
+        groups.set(key, n + 1);
+      });
+      const finish = (el) => window.setTimeout(() => el.classList.remove("reveal", "in"), 1600 + parseFloat(el.style.getPropertyValue("--d") || 0) * 1000);
+      if (reduce || !("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.remove("reveal"));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); finish(e.target); io.unobserve(e.target); } });
+        }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+        items.forEach((el) => io.observe(el));
+      }
+      if (reduce) return;
+
+      // Hero: panggung miring mengikuti kursor / sentuhan
+      const hero = document.getElementById("beranda");
+      const heroTilt = document.getElementById("heroTilt");
+      hero.addEventListener("pointermove", (e) => {
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        heroTilt.style.setProperty("--ry", (x * 22).toFixed(2) + "deg");
+        heroTilt.style.setProperty("--rx", (-y * 16).toFixed(2) + "deg");
+      });
+      hero.addEventListener("pointerleave", () => {
+        heroTilt.style.setProperty("--ry", "0deg");
+        heroTilt.style.setProperty("--rx", "0deg");
+      });
+
+      // Kartu miring dengan kilau
+      document.querySelectorAll(".tilt").forEach((el) => {
+        if (el.matches(".product-image, .use-card")) {
+          const g = document.createElement("span");
+          g.className = "glare"; g.setAttribute("aria-hidden", "true");
+          el.appendChild(g);
+        }
+        const strong = el.classList.contains("use-card") ? 1 : 0.8;
+        el.addEventListener("pointermove", (e) => {
+          if (e.pointerType === "touch") return;
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          el.classList.add("is-tilting");
+          el.style.transform = `perspective(900px) rotateX(${((0.5 - py) * 16 * strong).toFixed(2)}deg) rotateY(${((px - 0.5) * 20 * strong).toFixed(2)}deg) scale3d(1.02,1.02,1.02)`;
+          el.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+          el.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+        });
+        el.addEventListener("pointerleave", () => {
+          el.classList.remove("is-tilting");
+          el.style.transform = "";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
