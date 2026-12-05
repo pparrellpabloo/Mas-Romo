@@ -301,6 +301,63 @@
       .stage-sway, .orb, .about-art::before, .about-art::after, .about-art img, .cta-panel::after { animation: none !important; }
       .js .reveal { opacity: 1; translate: none; rotate: none; }
     }
+
+    /* ================= CHATBOT ================= */
+    .mr-bot { position: fixed; z-index: 40; right: 22px; bottom: 22px; font-family: var(--sans); }
+    .mr-bot-launch { position: relative; display: grid; place-items: center; width: 62px; height: 62px; border: 0; border-radius: 50%; background: var(--tomato); color: #fff8e9; box-shadow: 0 5px 0 #6d2d1b, 0 16px 28px rgba(87,41,25,.35); transition: transform .2s, box-shadow .2s; }
+    .mr-bot-launch:hover { transform: translateY(-2px) rotateY(12deg); box-shadow: 0 7px 0 #6d2d1b, 0 20px 32px rgba(87,41,25,.38); }
+    .mr-bot-launch:active { transform: translateY(4px); box-shadow: 0 1px 0 #6d2d1b; }
+    .mr-bot-launch svg { width: 28px; height: 28px; }
+    .mr-bot-launch .ic-close { display: none; }
+    .mr-bot.open .mr-bot-launch .ic-chat { display: none; }
+    .mr-bot.open .mr-bot-launch .ic-close { display: block; }
+    .mr-bot-launch::after { content: ""; position: absolute; top: 3px; right: 3px; width: 13px; height: 13px; border: 2px solid var(--cream); border-radius: 50%; background: var(--gold); animation: botping 2.4s ease-out infinite; }
+    .mr-bot.open .mr-bot-launch::after, .mr-bot.seen .mr-bot-launch::after { display: none; }
+    @keyframes botping { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+    .mr-bot-tip { position: absolute; right: 0; bottom: 78px; width: max-content; max-width: 230px; padding: 11px 15px; border-radius: 14px 14px 4px 14px; background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 650; box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(8px) scale(.96); transform-origin: bottom right; transition: .3s; cursor: pointer; }
+    .mr-bot-tip.show { opacity: 1; visibility: visible; transform: none; }
+    .mr-bot.open .mr-bot-tip { display: none; }
+    .mr-bot-panel { position: absolute; right: 0; bottom: 78px; display: flex; flex-direction: column; width: min(380px, calc(100vw - 28px)); height: min(580px, calc(100dvh - 118px)); overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 30px 70px rgba(48,36,20,.28); opacity: 0; visibility: hidden; transform-origin: bottom right; transform: perspective(900px) rotateX(-14deg) rotateY(8deg) translateY(24px) scale(.9); transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .25s, visibility .45s; }
+    .mr-bot.open .mr-bot-panel { opacity: 1; visibility: visible; transform: none; }
+    .mr-bot-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--olive); color: #fffaf0; }
+    .mr-bot-avatar { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; object-fit: contain; background: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.2); }
+    .mr-bot-head strong { display: block; font-family: var(--serif); font-size: 18px; font-weight: 500; }
+    .mr-bot-head small { display: flex; align-items: center; gap: 6px; margin-top: 2px; color: #d6d5c2; font-size: 10px; }
+    .mr-bot-head small i { width: 7px; height: 7px; border-radius: 50%; background: #8fd18a; }
+    .mr-bot-close { margin-left: auto; width: 32px; height: 32px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: transparent; color: #fffaf0; font-size: 19px; line-height: 1; }
+    .mr-bot-close:hover { background: rgba(255,255,255,.14); }
+    .mr-bot-log { flex: 1; overflow-y: auto; padding: 16px 14px 6px; background: linear-gradient(var(--paper), var(--cream)); scroll-behavior: smooth; overscroll-behavior: contain; }
+    .mr-msg { display: flex; flex-direction: column; max-width: 86%; margin-bottom: 11px; animation: msgin .3s ease-out; }
+    @keyframes msgin { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+    .mr-msg.bot { align-items: flex-start; }
+    .mr-msg.me { align-items: flex-end; margin-left: auto; }
+    .mr-bubble { padding: 10px 14px; border-radius: 15px 15px 15px 4px; background: #fff; color: var(--ink); border: 1px solid var(--line); font-size: 13px; line-height: 1.65; box-shadow: 0 3px 0 rgba(120,100,70,.08); white-space: pre-line; overflow-wrap: anywhere; }
+    .mr-msg.me .mr-bubble { border: 0; border-radius: 15px 15px 4px 15px; background: var(--olive); color: #fffaf0; box-shadow: 0 3px 0 var(--olive-deep); }
+    .mr-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .mr-action { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border: 0; border-radius: 999px; background: var(--tomato); color: #fff; font-size: 11px; font-weight: 800; box-shadow: 0 3px 0 #6d2d1b; transition: transform .15s, box-shadow .15s; }
+    .mr-action:hover { transform: translateY(-1px); }
+    .mr-action:active { transform: translateY(3px); box-shadow: 0 0 0 #6d2d1b; }
+    .mr-action.alt { background: var(--olive); box-shadow: 0 3px 0 var(--olive-deep); }
+    .mr-typing { display: inline-flex; gap: 5px; padding: 13px 15px; border-radius: 15px 15px 15px 4px; background: #fff; border: 1px solid var(--line); }
+    .mr-typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: typing 1s infinite; }
+    .mr-typing span:nth-child(2) { animation-delay: .15s; } .mr-typing span:nth-child(3) { animation-delay: .3s; }
+    @keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-5px); opacity: 1; } }
+    .mr-bot-chips { display: flex; gap: 7px; padding: 8px 14px 10px; overflow-x: auto; background: var(--cream); scrollbar-width: none; }
+    .mr-bot-chips::-webkit-scrollbar { display: none; }
+    .mr-chip { flex: 0 0 auto; padding: 7px 12px; border: 1px solid #cfc2ae; border-radius: 999px; background: var(--paper); color: var(--olive-deep); font-size: 11px; font-weight: 700; transition: .2s; }
+    .mr-chip:hover { border-color: var(--olive); background: #fff; transform: translateY(-1px); }
+    .mr-bot-form { display: flex; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--line); background: var(--paper); }
+    .mr-bot-form input { flex: 1; min-width: 0; height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: 16px; outline: none; transition: border-color .2s, box-shadow .2s; }
+    .mr-bot-form input:focus { border-color: var(--olive); box-shadow: 0 0 0 3px rgba(70,83,58,.15); }
+    .mr-bot-form button { flex: 0 0 44px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--olive); color: #fff; font-size: 16px; box-shadow: 0 3px 0 var(--olive-deep); }
+    .mr-bot-form button:active { transform: translateY(3px); box-shadow: none; }
+    @media (max-width: 650px) {
+      .mr-bot { right: 14px; bottom: 14px; }
+      .mr-bot-launch { width: 56px; height: 56px; }
+      .mr-bot-panel, .mr-bot-tip { bottom: 70px; }
+      .mr-bot-panel { height: min(560px, calc(100dvh - 100px)); }
+    }
+    @media (prefers-reduced-motion: reduce) { .mr-bot-launch::after, .mr-typing span { animation: none !important; } .mr-bot-panel { transform: none; transition: opacity .01ms, visibility .01ms; } }
   </style>
 </head>
 <body>
@@ -429,6 +486,26 @@
       <div class="cart-items" id="cartItems"></div>
       <div class="cart-foot"><div class="total-line"><span>Total sementara</span><span id="cartTotal">Rp0</span></div><button class="checkout" id="checkoutButton" type="button" disabled>Pesan melalui WhatsApp</button><p>Biaya pengiriman, ketersediaan, dan metode pembayaran akan dikonfirmasi sebelum pesanan diproses.</p></div>
     </aside>
+  </div>
+  <div class="mr-bot" id="mrBot">
+    <div class="mr-bot-tip" id="mrTip" role="status">Ada yang bisa dibantu? 👋</div>
+    <section class="mr-bot-panel" id="mrPanel" role="dialog" aria-label="Chat dengan asisten Mas Romo" aria-hidden="true">
+      <header class="mr-bot-head">
+        <img class="mr-bot-avatar" id="mrAvatar" alt="" width="40" height="40">
+        <div><strong>Asisten Mas Romo</strong><small><i></i> Siap membantu</small></div>
+        <button type="button" class="mr-bot-close" id="mrClose" aria-label="Tutup chat">×</button>
+      </header>
+      <div class="mr-bot-log" id="mrLog" aria-live="polite"></div>
+      <div class="mr-bot-chips" id="mrChips"></div>
+      <form class="mr-bot-form" id="mrForm" autocomplete="off">
+        <input id="mrInput" type="text" maxlength="200" placeholder="Tulis pertanyaanmu..." aria-label="Tulis pesan">
+        <button type="submit" aria-label="Kirim pesan">➤</button>
+      </form>
+    </section>
+    <button class="mr-bot-launch" id="mrLaunch" type="button" aria-label="Buka chat dengan asisten Mas Romo" aria-expanded="false" aria-controls="mrPanel">
+      <svg class="ic-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.8L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.6"/></svg>
+      <svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -599,6 +676,186 @@
           el.style.transform = "";
         });
       });
+    })();
+
+    // ===== Chatbot Mas Romo (berbasis aturan, tanpa API eksternal) =====
+    (function () {
+      const bot = document.getElementById("mrBot");
+      const panel = document.getElementById("mrPanel");
+      const launch = document.getElementById("mrLaunch");
+      const tip = document.getElementById("mrTip");
+      const log = document.getElementById("mrLog");
+      const chips = document.getElementById("mrChips");
+      const form = document.getElementById("mrForm");
+      const input = document.getElementById("mrInput");
+      const logo = document.querySelector(".brand-logo");
+      if (logo) document.getElementById("mrAvatar").src = logo.src;
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const rp = (n) => formatRupiah(n).replace(/\s/g, "");
+      const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      const goTo = (id) => () => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: calm ? "auto" : "smooth" }); if (window.innerWidth <= 650) setOpen(false); };
+      const A = {
+        produk: { label: "Lihat produk", alt: true, fn: goTo("produk") },
+        tambah: { label: "+ Tambah ke keranjang", fn: () => addProduct() },
+        keranjang: { label: "Buka keranjang", alt: true, fn: () => { setOpen(false); openCart(); } },
+        sajian: { label: "Lihat inspirasi sajian", alt: true, fn: goTo("sajian") },
+        tentang: { label: "Baca cerita Mas Romo", alt: true, fn: goTo("tentang") },
+        wa: (q) => ({ label: "Tanya lewat WhatsApp", href: waLink("Halo Mas Romo, saya ingin bertanya" + (q ? ": " + q : ".")) })
+      };
+
+      const MORE = ["Harga & berat", "Cara memesan", "Cocok untuk apa?", "Hitung pesanan", "Pengiriman", "Hubungi penjual"];
+
+      // Urutan intent menentukan prioritas saat skor sama.
+      const INTENTS = [
+        { id: "info", k: ["halal", "komposisi", "bahan", "kedaluwarsa", "kadaluarsa", "expired", "exp", "simpan", "penyimpanan", "tahan", "izin", "bpom", "pirt", "nutrisi", "kalori", "alergi", "minyak", "pengawet", "msg", "vegan", "gluten"],
+          r: (q) => ({ t: "Informasi itu belum tercantum di situs ini, jadi saya tidak mau menebak. Untuk komposisi, kehalalan, masa simpan, dan perizinan, sebaiknya tanyakan langsung ke Mas Romo supaya jawabannya akurat.", a: [A.wa(q)] }) },
+        { id: "hitung", k: [], r: null },
+        { id: "harga", k: ["harga", "berapa", "biaya", "murah", "mahal", "bandrol", "rp", "price"],
+          r: () => ({ t: `${PRODUCT.name} dijual ${rp(PRODUCT.price)} per kemasan (${PRODUCT.weight}), sesuai harga yang tampil di situs. Harga akhir dan ketersediaan dikonfirmasi penjual saat pesanan masuk.\n\nMau hitung total untuk beberapa kemasan? Ketik saja, misalnya "hitung 5 kemasan".`, a: [A.tambah, A.produk] }) },
+        { id: "berat", k: ["berat", "gram", "gr", "ukuran", "isi", "netto", "kemasan"],
+          r: () => ({ t: `Satu kemasan berisi ${PRODUCT.weight} bawang merah goreng. Harganya ${rp(PRODUCT.price)} per kemasan.`, a: [A.produk] }) },
+        { id: "pesan", k: ["pesan", "order", "beli", "checkout", "cara", "pembelian", "membeli", "memesan"],
+          r: () => ({ t: "Caranya mudah:\n1. Tekan \"Tambah ke Keranjang\" pada bagian Produk.\n2. Buka Keranjang dan atur jumlahnya.\n3. Tekan \"Pesan melalui WhatsApp\". Pesan pesananmu terisi otomatis.\n\nSetelah itu penjual mengonfirmasi ketersediaan, ongkos kirim, dan pembayaran sebelum pesanan diproses.", a: [A.tambah, A.keranjang] }) },
+        { id: "keranjang", k: ["keranjang", "cart", "tambah", "masukkan", "masukin"],
+          r: () => ({ t: `Siap. Kamu bisa menambahkan produk langsung dari sini. Saat ini isi keranjangmu ${quantity} kemasan.`, a: [A.tambah, A.keranjang] }) },
+        { id: "kirim", k: ["kirim", "pengiriman", "ongkir", "ongkos", "ekspedisi", "antar", "sampai", "resi", "jne", "gosend", "grab", "cod"],
+          r: (q) => ({ t: "Ongkos kirim dan ketersediaan dikonfirmasi penjual lewat WhatsApp sebelum pesanan diproses, karena besarnya bergantung pada alamat tujuanmu. Mas Romo berbasis di Bandung, Jawa Barat.", a: [A.wa(q)] }) },
+        { id: "bayar", k: ["bayar", "pembayaran", "transfer", "qris", "ewallet", "gopay", "ovo", "dana", "rekening", "tunai"],
+          r: (q) => ({ t: "Metode pembayaran dikonfirmasi penjual setelah kamu mengirim pesanan lewat WhatsApp. Situs ini belum memiliki pembayaran otomatis.", a: [A.wa(q)] }) },
+        { id: "lokasi", k: ["lokasi", "alamat", "dimana", "dimana", "bandung", "toko", "offline", "cabang", "jawa"],
+          r: (q) => ({ t: "Mas Romo berbasis di Bandung, Jawa Barat. Alamat lengkap belum dicantumkan di situs ini, jadi untuk alamat atau pengambilan langsung silakan tanya penjual.", a: [A.wa(q)] }) },
+        { id: "kontak", k: ["kontak", "hubungi", "whatsapp", "wa", "telepon", "telp", "nomor", "admin", "penjual", "cs", "manusia"],
+          r: (q) => ({ t: "Tentu. Kamu bisa langsung ngobrol dengan penjual lewat WhatsApp. Tombol di bawah akan membuka chat dengan pesan awal yang sudah terisi.", a: [A.wa(q)] }) },
+        { id: "sajian", k: ["sajian", "masakan", "menu", "resep", "cocok", "taburan", "nasi", "mie", "mi", "bubur", "soto", "sup", "gunakan", "dipakai", "pakai", "makanan", "hidangan", "inspirasi"],
+          r: () => ({ t: "Bawang goreng Mas Romo cocok ditaburkan di:\n🍚 Nasi goreng\n🍜 Mi kuah maupun mi goreng\n🥣 Bubur ayam\n🍲 Soto dan sup\n\nTaburkan sebagai sentuhan akhir supaya tetap renyah.", a: [A.sajian] }) },
+        { id: "usaha", k: ["usaha", "bisnis", "grosir", "reseller", "partai", "banyak", "jualan", "warung", "restoran", "katering", "kuliner", "agen", "distributor"],
+          r: (q) => ({ t: "Produk ini dapat dipakai di rumah maupun oleh pelaku usaha kuliner. Untuk pembelian dalam jumlah besar atau kerja sama, silakan bicarakan langsung dengan penjual lewat WhatsApp.", a: [A.wa(q)] }) },
+        { id: "unggul", k: ["keunggulan", "kelebihan", "gurih", "renyah", "praktis", "serbaguna", "enak", "rasa", "kenapa", "premium", "original", "tekstur"],
+          r: () => ({ t: "Empat hal yang jadi andalan Mas Romo:\n• Gurih: menambah cita rasa hidangan.\n• Renyah: tekstur yang menyenangkan sebagai taburan.\n• Praktis: siap pakai tanpa mengupas, mengiris, dan menggoreng sendiri.\n• Serbaguna: cocok untuk beragam menu.", a: [A.produk] }) },
+        { id: "produk", k: ["produk", "bawang", "goreng", "apa", "jual", "dijual", "barang", "item"],
+          r: () => ({ t: `${PRODUCT.name} adalah bawang merah goreng siap konsumsi. Rasanya gurih, teksturnya renyah, dan praktis dipakai untuk melengkapi berbagai hidangan. Kemasannya ${PRODUCT.weight}, harga ${rp(PRODUCT.price)}.`, a: [A.produk, A.tambah] }) },
+        { id: "tentang", k: ["tentang", "siapa", "cerita", "profil", "romo", "brand", "merek"],
+          r: () => ({ t: "Mas Romo adalah produk bawang goreng siap konsumsi yang dirancang sebagai pelengkap sajian sehari-hari, untuk rumah tangga maupun pelaku usaha kuliner. Motonya: \"Renyahnya Bawang, Lezatnya Setiap Sajian.\"", a: [A.tentang] }) },
+        { id: "salam", k: ["halo", "hai", "hi", "hello", "pagi", "siang", "sore", "malam", "assalamualaikum", "permisi", "selamat"],
+          r: () => ({ t: "Halo! Saya asisten Mas Romo. Saya bisa membantu soal produk, harga, cara memesan, dan inspirasi sajian. Mau tanya apa?", a: [] }) },
+        { id: "makasih", k: ["terima", "makasih", "thanks", "thx", "oke", "ok", "sip", "mantap", "baik"],
+          r: () => ({ t: "Sama-sama! Kalau masih ada yang ingin ditanyakan, saya di sini.", a: [A.tambah] }) }
+      ];
+
+      function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(); }
+
+      function reply(raw) {
+        const q = norm(raw);
+        const words = q.split(" ");
+        // Hitung jumlah: cari angka (selain berat gram/kg).
+        const cleaned = q.replace(/\b\d+\s*(gram|gr|g|kg|kilo)\b/g, " ");
+        const numMatch = cleaned.match(/\b(\d{1,3})\b/);
+        if (numMatch && /(hitung|total|beli|pesan|bungkus|kemasan|pack|pcs|buah|berapa|harga)/.test(cleaned)) {
+          const n = Math.max(1, Math.min(999, parseInt(numMatch[1], 10)));
+          return { t: `${n} kemasan ${PRODUCT.weight} = ${rp(n * PRODUCT.price)} (${rp(PRODUCT.price)} per kemasan). Belum termasuk ongkos kirim, yang dikonfirmasi penjual.`, a: [{ label: `+ Tambah ${n} ke keranjang`, fn: () => { quantity += n; saveCart(); showToast(`${n} kemasan ditambahkan ke keranjang.`); } }, A.keranjang] };
+        }
+        if (/\b(hitung|kalkulasi|total)\b/.test(q)) return { t: "Boleh. Sebutkan jumlah kemasannya, misalnya \"hitung 5 kemasan\", nanti saya hitungkan totalnya.", a: [] };
+        let best = null, top = 0;
+        INTENTS.forEach((it) => {
+          if (!it.r) return;
+          let score = 0;
+          it.k.forEach((kw) => { if (kw.length <= 3 ? words.includes(kw) : (words.includes(kw) || q.includes(kw))) score += 1 + (kw.length > 5 ? 0.5 : 0); });
+          if (score > top) { top = score; best = it; }
+        });
+        if (best) return best.r(raw);
+        return { t: "Maaf, saya belum menemukan jawaban untuk itu. Saya paling paham soal produk, harga, cara memesan, pengiriman, dan inspirasi sajian. Kalau pertanyaanmu di luar itu, penjual bisa membantu langsung lewat WhatsApp.", a: [A.wa(raw)], chips: true };
+      }
+
+      function addMsg(who, text, actions) {
+        const wrap = document.createElement("div");
+        wrap.className = "mr-msg " + who;
+        const b = document.createElement("div");
+        b.className = "mr-bubble";
+        b.textContent = text;
+        wrap.appendChild(b);
+        if (actions && actions.length) {
+          const row = document.createElement("div");
+          row.className = "mr-actions";
+          actions.forEach((a) => {
+            const el = document.createElement(a.href ? "a" : "button");
+            el.className = "mr-action" + (a.alt ? " alt" : "");
+            el.textContent = a.label;
+            if (a.href) { el.href = a.href; el.target = "_blank"; el.rel = "noopener noreferrer"; }
+            else { el.type = "button"; el.addEventListener("click", a.fn); }
+            row.appendChild(el);
+          });
+          wrap.appendChild(row);
+        }
+        log.appendChild(wrap);
+        log.scrollTop = log.scrollHeight;
+        return wrap;
+      }
+
+      let busy = false;
+      function ask(text) {
+        text = text.trim();
+        if (!text || busy) return;
+        busy = true;
+        addMsg("me", text);
+        const typing = document.createElement("div");
+        typing.className = "mr-msg bot";
+        typing.innerHTML = '<div class="mr-typing"><span></span><span></span><span></span></div>';
+        log.appendChild(typing);
+        log.scrollTop = log.scrollHeight;
+        window.setTimeout(() => {
+          typing.remove();
+          const r = reply(text);
+          addMsg("bot", r.t, r.a);
+          busy = false;
+        }, calm ? 80 : 520 + Math.random() * 380);
+      }
+
+      function setChips() {
+        chips.innerHTML = "";
+        MORE.forEach((c) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "mr-chip"; b.textContent = c;
+          b.addEventListener("click", () => ask(c === "Hubungi penjual" ? "hubungi penjual" : c === "Hitung pesanan" ? "hitung" : c));
+          chips.appendChild(b);
+        });
+      }
+
+      let greeted = false;
+      function setOpen(open) {
+        bot.classList.toggle("open", open);
+        bot.classList.add("seen");
+        panel.setAttribute("aria-hidden", String(!open));
+        launch.setAttribute("aria-expanded", String(open));
+        launch.setAttribute("aria-label", open ? "Tutup chat" : "Buka chat dengan asisten Mas Romo");
+        tip.classList.remove("show");
+        if (open) {
+          if (!greeted) {
+            greeted = true;
+            addMsg("bot", "Halo, selamat datang di Mas Romo! 👋\nSaya bisa membantu menjawab pertanyaan seputar produk, harga, cara memesan, dan ide sajian. Pilih topik di bawah atau tulis pertanyaanmu.", [A.produk]);
+          }
+          window.setTimeout(() => { if (window.matchMedia("(hover: hover)").matches) input.focus(); }, 300);
+        }
+      }
+
+      launch.addEventListener("click", () => setOpen(!bot.classList.contains("open")));
+      tip.addEventListener("click", () => setOpen(true));
+      document.getElementById("mrClose").addEventListener("click", () => { setOpen(false); launch.focus(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bot.classList.contains("open") && !cartOverlay.classList.contains("open")) { setOpen(false); launch.focus(); } });
+      form.addEventListener("submit", (e) => { e.preventDefault(); const v = input.value; input.value = ""; ask(v); });
+      setChips();
+
+      // Sapaan singkat sekali per sesi
+      let shown = false;
+      try { shown = sessionStorage.getItem("mas-romo-tip") === "1"; } catch { shown = false; }
+      if (!shown) {
+        window.setTimeout(() => {
+          if (bot.classList.contains("open")) return;
+          tip.classList.add("show");
+          try { sessionStorage.setItem("mas-romo-tip", "1"); } catch { /* tidak masalah */ }
+          window.setTimeout(() => tip.classList.remove("show"), 7000);
+        }, 4000);
+      }
     })();
   </script>
 </body>
